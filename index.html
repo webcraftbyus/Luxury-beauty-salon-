@@ -6,78 +6,85 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-html,body{overflow-x:hidden;background:#1d141c;color:#fff;font-family:Georgia,serif}
-.side{position:fixed;left:0;top:0;bottom:0;width:58px;background:#261a24;display:flex;flex-direction:column;align-items:center;padding-top:110px;gap:48px;z-index:20}
-.side a{color:#fff;text-decoration:none;font-size:23px;transition:.3s}
-.side a.on{color:#f4a9bc;transform:scale(1.25)}
-.top{position:fixed;top:0;left:58px;right:0;padding:18px 16px 10px;background:linear-gradient(#1d141c 75%,transparent);z-index:15}
-.top b{letter-spacing:4px;color:#f4a9bc;font-size:19px}
-.top span{display:block;font-family:Arial;font-size:13px;color:#ddd;margin-top:2px}
-.main{margin-left:58px;padding:95px 16px 50px;max-width:500px}
-.reveal{opacity:0;transform:translateY(45px);transition:opacity .8s ease,transform .8s ease}
-.reveal.show{opacity:1;transform:none}
-.small{letter-spacing:3px;color:#f4a9bc;font-size:12px;font-family:Arial}
-h1{font-size:43px;line-height:1.12;margin:14px 0}
-h1 i{color:#f4a9bc}
-p{color:#e5d5dd;line-height:1.6;font-family:Arial}
-.btn{display:block;width:82%;text-align:center;background:#f4c2cd;color:#20131b;padding:16px;border:0;border-radius:40px;font-weight:bold;font-family:Arial;font-size:16px;margin:20px 0;cursor:pointer;text-decoration:none}
+html,body{overflow-x:hidden;background:#2b0f16;color:#fff8ec;font-family:Georgia,serif}
+.petal{position:fixed;top:-30px;width:14px;height:18px;background:#e8a0b4;border-radius:80% 0 80% 0;opacity:.55;z-index:5;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+@keyframes ken{from{transform:scale(1)}to{transform:scale(1.14)}}
+@keyframes line{from{width:0}to{width:120px}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(212,175,55,0)}50%{box-shadow:0 0 24px rgba(212,175,55,.55)}}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(43,15,22,.88);backdrop-filter:blur(8px)}
+.top b{letter-spacing:3px;color:#d4af37}
+.top a{color:#fff8ec;text-decoration:none;font-family:Arial;font-size:14px;background:#d4af37;color:#2b0f16;padding:9px 15px;border-radius:30px;font-weight:bold}
+.hero{position:relative;height:92vh;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;animation:ken 9s ease-in-out infinite alternate}
+.heroText{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 34px;background:linear-gradient(transparent,#2b0f16)}
+.small{letter-spacing:4px;color:#e8a0b4;font-family:Arial;font-size:12px}
+h1{font-size:46px;line-height:1.1;margin:12px 0}
+h1 i{color:#d4af37}
+.goldline{height:3px;background:#d4af37;animation:line 1.6s ease both;margin:14px 0}
+p{color:#f3ddd2;line-height:1.65;font-family:Arial}
+.btn{display:block;text-align:center;background:#d4af37;color:#2b0f16;padding:16px;border:0;border-radius:40px;font-weight:bold;font-family:Arial;font-size:16px;margin:20px 0 4px;cursor:pointer;text-decoration:none;animation:glow 2.4s infinite}
 .btn:active{transform:scale(.97)}
-.masonry{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.col{display:flex;flex-direction:column;gap:12px}
-.col.down{margin-top:55px}
-.masonry img{width:100%;object-fit:cover;border-radius:24px;cursor:pointer;transition:transform .45s ease}
-.masonry img:active{transform:scale(.96)}
-.tall{height:300px}.short{height:215px}
-h2{font-size:38px;margin:48px 0 16px;line-height:1.15}
-.card{background:#2a1e28;border-radius:24px;overflow:hidden;margin:16px 0;font-family:Arial}
+.marquee{overflow:hidden;background:#d4af37;color:#2b0f16;font-family:Arial;font-weight:bold;padding:11px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:marq 16s linear infinite}
+.wrap{padding:26px 18px 55px;max-width:520px;margin:auto}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .85s ease,transform .85s ease}
+.reveal.show{opacity:1;transform:none}
+h2{font-size:36px;margin:42px 0 8px}
+h2 i{color:#d4af37}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.grid img{width:100%;height:220px;object-fit:cover;border-radius:20px;border:2px solid rgba(212,175,55,.45);transition:transform .45s ease;cursor:pointer}
+.grid img.bari{transform:scale(1.65);position:relative;z-index:10}
+.card{background:#3d1620;border:1px solid rgba(212,175,55,.35);border-radius:22px;overflow:hidden;margin:16px 0;font-family:Arial}
 .card img{width:100%;height:235px;object-fit:cover;display:block}
 .card div{padding:16px}
-.price{color:#f4a9bc;font-weight:bold;font-size:21px;margin-top:5px}
-label{font-family:Arial;color:#f4a9bc;display:block;margin:18px 0 7px}
-select,input{width:100%;padding:15px;border-radius:14px;border:1px solid #5a4353;background:#2a1e28;color:#fff;font-size:16px}
-#total{font-family:Arial;font-size:22px;color:#f4a9bc;margin:18px 0;font-weight:bold}
-.wa{background:#25D366;color:#fff;width:100%}
+.price{color:#d4af37;font-weight:bold;font-size:22px;margin-top:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;font-family:Arial;margin:24px 0}
+.stats div{background:#3d1620;border-radius:16px;padding:16px 5px}
+.stats b{color:#d4af37;font-size:24px;display:block}
+label{font-family:Arial;color:#e8a0b4;display:block;margin:18px 0 7px}
+select,input{width:100%;padding:15px;border-radius:14px;border:1px solid #7a4656;background:#3d1620;color:#fff;font-size:16px}
+#total{font-family:Arial;font-size:22px;color:#d4af37;margin:18px 0;font-weight:bold}
+.wa{background:#25D366;color:#fff;animation:none}
+.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(61,22,32,.94);border:1px solid rgba(212,175,55,.5);border-radius:40px;padding:10px 22px;display:flex;gap:30px;z-index:20}
+.nav a{color:#fff8ec;text-decoration:none;font-size:21px}
+.nav a.on{color:#d4af37}
 </style></head><body>
-<div class="side">
-<a href="#home" class="on">⌂</a><a href="#services">✦</a>
-<a href="#gallery">▦</a><a href="#booking">♡</a>
+<div class="top"><b>LUXURY ✦ SALON</b><a href="#booking">Book Now</a></div>
+<div class="hero" id="home">
+<img src="Hero-Image3.png">
+<div class="heroText">
+<div class="small">LUXURY BEAUTY SALON</div>
+<h1>Beauty,<br><i>reimagined</i><br>for you.</h1>
+<div class="goldline"></div>
+<p>Bridal makeup, mehndi, hair aur skin care. Pakistani dulhan ke liye khaas packages.</p>
+<a class="btn" href="#booking">Book Appointment →</a>
+</div></div>
+<div class="marquee"><div>BRIDAL MAKEUP ✦ MEHNDI ✦ HAIR STYLING ✦ FACIAL ✦ PARTY MAKEUP ✦ BRIDAL MAKEUP ✦ MEHNDI ✦ HAIR STYLING ✦ FACIAL ✦ PARTY MAKEUP ✦&nbsp;</div></div>
+<div class="wrap">
+<div class="stats reveal">
+<div><b>500+</b>Dulhanain</div>
+<div><b>5★</b>Rating</div>
+<div><b>7</b>Din Open</div>
 </div>
-<div class="top"><b>LUXURY</b><span>Beauty Salon</span></div>
-<div class="main" id="home">
-<div class="small reveal">LUXURY BEAUTY STUDIO</div>
-<h1 class="reveal">Beauty,<br><i>reimagined</i><br>for you.</h1>
-<p class="reveal">Bridal makeup, mehndi, hair aur skin care. Pakistani dulhan ke liye khaas packages, booking sirf ek click pe.</p>
-<a class="btn reveal" href="#booking">Book Appointment →</a>
-<div class="masonry">
-<div class="col">
-<img class="tall reveal" src="Hero-Image3.png">
-<img class="short reveal" src="bridal-2.webp">
-</div>
-<div class="col down">
-<img class="short reveal" src="salon-interior-BdFSjN4p.jpg">
-<img class="tall reveal" src="1fe35d1d-1fed-4187-ace2-65dd3acf16d4-bridal-makeup-prices-in-pakistan-salon-vs-freelance-ai-5705b80370e891e1.webp">
-</div>
-</div>
-<h2 id="services" class="reveal">Services &<br>Prices</h2>
+<h2 id="services" class="reveal">Services & <i>Prices</i></h2>
 <div class="card reveal"><img src="bridal-2.webp"><div><b>Bridal Makeup</b><div class="price">Rs. 15,000</div></div></div>
 <div class="card reveal"><img src="Best-Hair-Salon-in-Islamabad-Pakistan.jpg"><div><b>Party Makeup</b><div class="price">Rs. 3,500</div></div></div>
 <div class="card reveal"><div><b>Mehndi</b><div class="price">Rs. 1,000</div></div></div>
 <div class="card reveal"><div><b>Hair Cutting & Styling</b><div class="price">Rs. 1,500</div></div></div>
 <div class="card reveal"><div><b>Facial & Skin Care</b><div class="price">Rs. 2,500</div></div></div>
-<h2 id="gallery" class="reveal">Gallery</h2>
-<div class="masonry">
-<div class="col">
-<img class="short reveal" src="Hero-Image3.png">
-<img class="tall reveal" src="salon-interior-BdFSjN4p.jpg">
-<img class="short reveal" src="9e921708-a458-4b80-8daf-4abd4c6fd1cd-how-to-book-a-bridal-makeup-artist-trials-and-deposits-ai-5b2b92ec5a18ac82.webp">
+<h2 id="gallery" class="reveal">Our <i>Gallery</i></h2>
+<p class="reveal">Kisi pic pe click karo, woh bari ho jaye gi.</p>
+<div class="grid">
+<img class="reveal" src="Hero-Image3.png">
+<img class="reveal" src="bridal-2.webp">
+<img class="reveal" src="salon-interior-BdFSjN4p.jpg">
+<img class="reveal" src="Best-Hair-Salon-in-Islamabad-Pakistan.jpg">
+<img class="reveal" src="1fe35d1d-1fed-4187-ace2-65dd3acf16d4-bridal-makeup-prices-in-pakistan-salon-vs-freelance-ai-5705b80370e891e1.webp">
+<img class="reveal" src="9e921708-a458-4b80-8daf-4abd4c6fd1cd-how-to-book-a-bridal-makeup-artist-trials-and-deposits-ai-5b2b92ec5a18ac82.webp">
 </div>
-<div class="col down">
-<img class="tall reveal" src="bridal-2.webp">
-<img class="short reveal" src="Best-Hair-Salon-in-Islamabad-Pakistan.jpg">
-<img class="tall reveal" src="1fe35d1d-1fed-4187-ace2-65dd3acf16d4-bridal-makeup-prices-in-pakistan-salon-vs-freelance-ai-5705b80370e891e1.webp">
-</div>
-</div>
-<h2 id="booking" class="reveal">Booking Karein</h2>
+<h2 id="booking" class="reveal">Booking <i>Karein</i></h2>
 <label>Service chunein</label>
 <select id="service" onchange="showPrice()">
 <option value="Bridal Makeup|15000">Bridal Makeup</option>
@@ -90,16 +97,33 @@ select,input{width:100%;padding:15px;border-radius:14px;border:1px solid #5a4353
 <label>Date chunein</label><input type="date" id="date">
 <label>Time chunein</label><input type="time" id="time">
 <button class="btn wa" onclick="book()">WhatsApp pe Booking Bhejein</button>
-<p style="text-align:center">Roz 11am se 9pm<br>Call / WhatsApp: +92 301 9485263</p>
+<p style="text-align:center;margin-top:18px">Roz 11am se 9pm<br>Call / WhatsApp: +92 301 9485263</p>
+</div>
+<div class="nav">
+<a href="#home" class="on">⌂</a><a href="#services">✦</a>
+<a href="#gallery">▦</a><a href="#booking">♡</a>
 </div>
 <script>
+for(let i=0;i<14;i++){
+ let p=document.createElement('div');p.className='petal';
+ p.style.left=Math.random()*100+'vw';
+ p.style.animationDuration=(7+Math.random()*7)+'s';
+ p.style.animationDelay=(-Math.random()*10)+'s';
+ document.body.appendChild(p);
+}
 let io=new IntersectionObserver(function(es){
  es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show');});
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(x){io.observe(x);});
-document.querySelectorAll('.side a').forEach(function(a){
+document.querySelectorAll('.grid img').forEach(function(pic){
+ pic.onclick=function(){
+  document.querySelectorAll('.grid img.bari').forEach(function(x){if(x!==pic)x.classList.remove('bari');});
+  pic.classList.toggle('bari');
+ };
+});
+document.querySelectorAll('.nav a').forEach(function(a){
  a.onclick=function(){
-  document.querySelectorAll('.side a').forEach(function(x){x.classList.remove('on');});
+  document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('on');});
   a.classList.add('on');
  };
 });
